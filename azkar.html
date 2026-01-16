@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زاد المسلم - تطبيقك الشامل للعبادات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #8a2be2;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --success-color: #28a745;
+            --text-color: #333;
+            --text-light: #666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .app-badge:hover {
+            transform: translateY(-5px);
+            background-color: #333;
+        }
+
+        .app-badge i {
+            font-size: 1.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+        }
+
+        /* Screenshots */
+        .screenshots {
+            padding: 5rem 0;
+            background-color: #f8f9fa;
+        }
+
+        .screenshots-slider {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) #f1f1f1;
+        }
+
+        .screenshot {
+            min-width: 250px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 8px solid white;
+        }
+
+        .screenshot img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Download CTA */
+        .download-cta {
+            padding: 5rem 0;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .download-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-container.active .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background-color: var(--primary-color);
+                width: 100%;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .app-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .app-badge {
+                width: 80%;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-mosque"></i>
+                <span>زاد المسلم</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="#features">الميزات</a></li>
+                <li><a href="#screenshots">لقطات</a></li>
+                <li><a href="#download">تحميل</a></li>
+                <li><a href="#about">عن التطبيق</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>زاد المسلم - رفيقك في رحلتك الروحية</h1>
+                <p>تطبيق متكامل يجمع بين القرآن الكريم، مواقيت الصلاة، الأذكار، اتجاه القبلة، والمسبحة الإلكترونية. كل ما يحتاجه المسلم في تطبيق واحد أنيق وسهل الاستخدام.</p>
+                
+                <div class="app-badges">
+                    <a href="#" class="app-badge">
+                        <i class="fab fa-google-play"></i>
+                        <div>
+                            <div style="font-size: 0.8rem;">حمله من</div>
+                            <div>Google Play</div>
+                        </div>
+                    </a>
+                    <a href="#" class="app-badge">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <div style="font-size: 0.8rem;">حمله من</div>
+                            <div>App Store</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">ميزات التطبيق</h2>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <h3>المصحف الشريف</h3>
+                    <p>تصفح القرآن الكريم كاملاً مع التفسير، إمكانية البحث، وإضافة الإشارات المرجعية. يتميز بواجهة واضحة وسهلة القراءة.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>مواقيت الصلاة</h3>
+                    <p>احصل على مواقيت الصلاة الدقيقة مع التنبيهات، وتعرف على الوقت المتبقي للصلاة القادمة حسب موقعك الجغرافي.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>اتجاه القبلة</h3>
+                    <p>تعرف على اتجاه القبلة بدقة عالية باستخدام حساس الهاتف، مع مؤشر يظهر درجة الانحراف عن الاتجاه الصحيح.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dharmachakra"></i>
+                    </div>
+                    <h3>الأذكار والتسبيح</h3>
+                    <p>أذكار الصباح والمساء، أذكار اليوم، المسبحة الإلكترونية مع إحصائيات مفصلة عن عدد التسبيحات.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>تخصيص المظهر</h3>
+                    <p>اختر من بين مجموعة متنوعة من السمات والألوان لتطبيقك المفضل، بما يتناسب مع ذوقك الشخصي.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>المفضلة والإحصائيات</h3>
+                    <p>أضف الأذكار المفضلة لديك، وتابع إحصائياتك اليومية والشهرية من التسبيح والعبادات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <h2 class="section-title">لقطات من التطبيق</h2>
+            
+            <div class="screenshots-slider">
+                <!-- Screenshot 1 -->
+                <div class="screenshot">
+                    <div style="background: linear-gradient(to bottom, #6a11cb, #2575fc); color: white; padding: 20px; height: 400px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">المصحف الشريف</h3>
+                        <div style="background-color: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; font-size: 1.2rem; line-height: 1.8;">
+                            بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ ﴿١﴾<br>
+                            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾<br>
+                            الرَّحْمَـٰنِ الرَّحِيمِ ﴿٣﴾
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Screenshot 2 -->
+                <div class="screenshot">
+                    <div style="background: linear-gradient(to bottom, #1a1a2e, #16213e); color: white; padding: 20px; height: 400px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">مواقيت الصلاة</h3>
+                        <div style="text-align: center; margin-top: 30px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 10px;">الصلاة القادمة: الفجر</div>
+                            <div style="font-size: 2rem; color: #8a2be2; margin-bottom: 30px;">1 ساعة و 36 دقيقة</div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                                <div>العشاء<br><strong>18:24</strong></div>
+                                <div>المغرب<br><strong>17:00</strong></div>
+                                <div>العصر<br><strong>14:41</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Screenshot 3 -->
+                <div class="screenshot">
+                    <div style="background: linear-gradient(to bottom, #2c3e50, #4ca1af); color: white; padding: 20px; height: 400px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">اتجاه القبلة</h3>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <div style="font-size: 1.2rem; margin-bottom: 20px;">ممتاز! أنت متجه نحو القبلة</div>
+                            <div style="position: relative; width: 200px; height: 200px; margin: 0 auto; border: 2px solid white; border-radius: 50%;">
+                                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%);">N</div>
+                                <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">S</div>
+                                <div style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%);">E</div>
+                                <div style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%);">W</div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 4px; height: 100px; background-color: #8a2be2; transform-origin: top; transform: translate(-50%, -50%) rotate(142deg);"></div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <div>اتجاه القبلة: <strong>142.3°</strong></div>
+                                <div>اتجاهك الحالي: <strong>142.5°</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Screenshot 4 -->
+                <div class="screenshot">
+                    <div style="background: linear-gradient(to bottom, #232526, #414345); color: white; padding: 20px; height: 400px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">المسبحة الإلكترونية</h3>
+                        <div style="text-align: center; margin-top: 50px;">
+                            <div style="font-size: 3rem; margin-bottom: 30px;">000</div>
+                            <div style="font-size: 1.2rem; margin-bottom: 30px;">الحمد لله<br>اضغط للزيادة</div>
+                            <div style="background-color: #8a2be2; width: 100px; height: 100px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                33 من
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="download-cta" id="download">
+        <div class="container">
+            <h2>حمل تطبيق زاد المسلم الآن</h2>
+            <p>انضم إلى آلاف المسلمين الذين يستخدمون تطبيق زاد المسلم لتسهيل عباداتهم اليومية وتنظيم أوقات صلاتهم وذِكرهم.</p>
+            
+            <div class="app-badges">
+                <a href="#" class="app-badge">
+                    <i class="fab fa-google-play"></i>
+                    <div>
+                        <div style="font-size: 0.8rem;">حمله من</div>
+                        <div>Google Play</div>
+                    </div>
+                </a>
+                <a href="#" class="app-badge">
+                    <i class="fab fa-apple"></i>
+                    <div>
+                        <div style="font-size: 0.8rem;">حمله من</div>
+                        <div>App Store</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>زاد المسلم</h3>
+                    <p>تطبيق متكامل يجمع بين القرآن الكريم، مواقيت الصلاة، الأذكار، اتجاه القبلة، والمسبحة الإلكترونية. كل ما يحتاجه المسلم في تطبيق واحد.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">الميزات</a></li>
+                        <li><a href="#screenshots">لقطات التطبيق</a></li>
+                        <li><a href="#download">تحميل التطبيق</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-envelope" style="margin-left: 8px;"></i> info@zadalmuslim.com</p>
+                    <p><i class="fas fa-phone" style="margin-left: 8px;"></i> +966 123 456 789</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-left: 8px;"></i> الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 تطبيق زاد المسلم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const headerContainer = document.querySelector('.header-container');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            headerContainer.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!headerContainer.contains(e.target)) {
+                headerContainer.classList.remove('active');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    headerContainer.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
